@@ -4,7 +4,7 @@
 
 Reticulous is built on top of the brand new [**Spangap**](https://github.com/spangap) *Device Application Framework*. In fact, it was developed in parallel with it, yielding both a highly capable reticulum node and a demonstration of what Spangap can do. (In a nutshell, Spangap provides layers on top of the ESP32's RTOS/ESP-IDF that cover everything from facilities for more powerful multitasking, via a modern web-interface, a powerful CLI, SSH, all the way to making mobile-phone-style apps for small LCD screens, so makers of embedded firmware can start with a rich environment all ready to go.)
 
-Back to Reticulous, which at the moment comes with ready-made hardware support modules (Spangap calls them 'straddles') for the **Heltec-v4 LoRa board** and the **LilyGO T-Deck Plus**. Without any special hardware support, the generic version will have no mesh radio, but will still do reticulum mesh over WiFi and let you use the system via a browser or the command line interface, accessible via serial and SSH. It should run on any ESP32-S3 hardware provided it has some amount of PSRAM and flash - 4MB or more of PSRAM and 8MB or more of flash would be ideal. Support for the many other ESP32-S3 boards with LoRa radios and/or LCD/touch screens can be built and is forthcoming.
+Back to Reticulous, which comes with ready-made hardware support modules (Spangap calls them 'straddles') for the boards listed under *Board support* below, from the **LilyGO T-Deck Plus** and the **Heltec V4** to the **Seeed Wio Tracker L2 Pro**. Without any special hardware support, the generic version will have no mesh radio, but will still do reticulum mesh over WiFi and let you use the system via a browser or the command line interface, accessible via serial and SSH. It should run on any ESP32-S3 hardware provided it has some amount of PSRAM and flash - 4MB or more of PSRAM and 8MB or more of flash would be ideal.
 
 ## Project Overview
 
@@ -13,7 +13,7 @@ Everything is packaged as *straddles* — Spangap's self-contained modules, each
 **The Spangap platform (see the [Spangap overview](https://github.com/spangap) for detail):**
 
 - **`spangap`** — the build system and CLI: resolves dependencies, builds inside Docker, generates the boot glue, flashes and monitors.
-- **`spangap-core`** — the base runtime: **`init`** (boot dispatcher), **`storage`** (device↔browser value store), **`its`** (the poll-free inter-task IPC everything rides on), **`fs`** (flash/SD filesystem), **`cli`**, **`auth`**, **`cron`**, **`logging`**, **`power-management`**, **`memory`** and **`ota`**.
+- **`spangap-core`** — the base runtime: **`init`** (boot dispatcher), **`storage`** (device↔browser value store), **`its`** (the poll-free inter-task IPC everything rides on), **`fs`** (flash/SD filesystem), **`cli`**, **`auth`**, **`cron`**, **`logging`**, **`power-management`** and **`memory`**.
 - **`spangap-net`** — WiFi/IP: **`net`**, **`tls`**, **`ntp`**, **`mdns`**, plus optional remote-access services (**`acme`** certs, **`duckdns`**, **`upnp`**, **`wg`** WireGuard, **`sshd`**).
 - **`spangap-web`** — the **`web`** HTTPS/WebDAV server, **`webrtc`** DataChannel plumbing and the browser-shell SPA that folds every straddle's UI into one web app.
 - **`spangap-lcd`** — the phone-style LVGL UI (launcher, Settings/Log/CLI apps, VT100 terminal) that Reticulous draws its screens on.
@@ -26,7 +26,7 @@ Everything is packaged as *straddles* — Spangap's self-contained modules, each
 - **`iface-lora`** — Reticulum over LoRa radios via RadioLib (SX126x / SX127x / SX128x / LR11x0 / LR2021), up to four on one SPI bus.
 - **`iface-espnow`** — Reticulum over Espressif ESP-NOW using the long-range PHY, one RNS packet per frame.
 - **`iface-auto`** — zero-config AutoInterface over the local WiFi LAN, wire-compatible with upstream Reticulum's `AutoInterface`.
-- **`lxmf`** — the LXMF messaging mailbox: sends/receives signed messages, holds up to four identities, pays/enforces PoW stamps, and interoperates wire-for-wire with Sideband, NomadNet and MeshChat.
+- **`lxmf`** — the LXMF messaging mailbox: sends/receives signed messages, holds up to ten identities, pays/enforces PoW stamps, and interoperates wire-for-wire with Sideband, NomadNet and MeshChat.
 - **`nomad`** — a Nomad Network "text web" client for browsing Micron pages and files hosted on `nomadnetwork.node` destinations over Reticulum Links.
 - **`rnsh`** — a Reticulum remote shell (server *and* client) that bridges an already-encrypted mesh Channel into the device `cli` — the mesh-native analogue of SSH.
 - **`maps`** — an offline slippy-map viewer on the LCD, blitting pre-baked, GPS-centered map tiles from SD (not RNS-specific; it ships here as a feature straddle).
@@ -40,6 +40,7 @@ Everything is packaged as *straddles* — Spangap's self-contained modules, each
 - **`spangap/hw-wismesh-tap-v2`** — RAK WisMesh TAP V2: handheld LoRa (SX1262) with a 2.8" capacitive touch screen, GNSS and microSD.
 - **`spangap/hw-lilygo-tbeam-supreme`** — LilyGo T-Beam S3 Supreme: LoRa (SX1262), AXP2101-gated rails, GNSS, battery-backed RTC, 1.3" OLED, 18650 holder.
 - **`spangap/hw-waveshare-28b`** — Waveshare ESP32-S3-Touch-LCD-2.8B: a 2.8" 480×640 RGB touch panel with an IMU, a battery-backed RTC and microSD. No radio beyond the SoC's own WiFi/BLE.
+- **`spangap/hw-seeed-l2pro`** — Seeed Wio Tracker L2 Pro: LoRa (SX1262), 3.2" 320×240 touch screen, GNSS, audio codec.
 - **`spangap/hw-nibble-zero`** — Retia Nibble Zero: ESP32-S3-Zero + LoRa (SX1262), Flipper Zero add-on (headless).
 - **`spangap/hw-xiao-esp32s3-sx1262`** — Seeed XIAO ESP32S3 + Wio-SX1262: thumb-sized LoRa (SX1262) kit (headless).
 - **`spangap/hw-lilygo-t3s3-sx1262`** — LilyGo T3-S3 (LoRa32): SX1262 + microSD (headless).
